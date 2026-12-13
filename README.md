@@ -55,4 +55,4 @@ only exist once a release APK is published. After publishing, add:
 - media3 (`decoder_ffmpeg`, `decoder`, `common`): Apache-2.0.
 - `contract/`: Apache-2.0 (`contract/LICENSE`), copied verbatim from Kino.
 - ALAC (Apple, open-sourced), FLAC, Opus and Vorbis are royalty-free formats.
-- The licence for this app's own source (`app/src`, `tools/`) has not been chosen yet.
+- This app's own code (`app/src`, `tools/`) is **Apache-2.0** (`LICENSE`, Copyright 2026 kinotvapp), while the bundled FFmpeg is **LGPL-2.1-or-later** (built without `--enable-gpl`); its licence text ships inside the APK (`assets/licenses/ffmpeg-LGPL-2.1.txt`).
