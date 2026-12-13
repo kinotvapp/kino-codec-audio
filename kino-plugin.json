@@ -1,0 +1,14 @@
+{
+  "id": "kino-codec-audio",
+  "name": "Códecs de audio",
+  "version": "1.0.0",
+  "author": "kinotvapp",
+  "description": "Añade a Kino el audio ALAC, FLAC, Opus y Vorbis, para que suene aunque tu aparato no lo decodifique.",
+  "apiVersion": 39,
+  "capabilities": ["codec"],
+  "categories": ["codecs"],
+  "codec": {
+    "package": "com.kinotvapp.codec.audio",
+    "mimeTypes": ["audio/alac", "audio/flac", "audio/opus", "audio/vorbis"]
+  }
+}

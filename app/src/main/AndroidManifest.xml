@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application android:label="Kino Audio Codecs" android:allowBackup="false">
+        <service android:name=".AudioCodecService" android:exported="true">
+            <intent-filter>
+                <action android:name="com.arkiv.player.action.CODEC" />
+            </intent-filter>
+            <meta-data android:name="com.arkiv.player.meta.CODEC_MIME_TYPES" android:value="audio/alac,audio/flac,audio/opus,audio/vorbis" />
+        </service>
+    </application>
+</manifest>
