@@ -5,6 +5,8 @@
   "author": "kinotvapp",
   "description": "Añade a Kino el audio ALAC, FLAC, Opus y Vorbis, para que suene aunque tu aparato no lo decodifique.",
   "apiVersion": 39,
+  "entry": "plugin.js",
+  "hosts": ["kinotvapp.github.io"],
   "capabilities": ["codec"],
   "categories": ["codecs"],
   "codec": {
