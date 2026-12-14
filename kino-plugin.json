@@ -3,14 +3,38 @@
   "name": "Códecs de audio",
   "version": "1.0.0",
   "author": "kinotvapp",
-  "description": "Añade a Kino el audio ALAC, FLAC, Opus y Vorbis, para que suene aunque tu aparato no lo decodifique.",
+  "description": "Añade el audio ALAC, FLAC, Opus y Vorbis; solo se usa cuando tu aparato no puede reproducir un audio por sí mismo.",
   "apiVersion": 39,
   "entry": "plugin.js",
-  "hosts": ["kinotvapp.github.io"],
-  "capabilities": ["codec"],
-  "categories": ["codecs"],
+  "hosts": [
+    "kinotvapp.github.io"
+  ],
+  "capabilities": [
+    "codec"
+  ],
+  "categories": [
+    "codecs"
+  ],
   "codec": {
     "package": "com.kinotvapp.codec.audio",
-    "mimeTypes": ["audio/alac", "audio/flac", "audio/opus", "audio/vorbis"]
+    "mimeTypes": [
+      "audio/alac",
+      "audio/flac",
+      "audio/opus",
+      "audio/vorbis"
+    ],
+    "apk": {
+      "url": "https://github.com/kinotvapp/kino-codec-audio/releases/download/v1.0.0/kino-codec-audio-1.0.0.apk",
+      "sha256": "d63a6509e423a604f34117742898e184c05fd7f41107684aa75aeda3a2b6a0c5",
+      "label": "Kino Audio Codecs"
+    },
+    "signer": "ed4bc46a71e6ce12f5765c4c73ac4c114f95f26dd73ad777b51257013c4d782f"
+  },
+  "discoverable": true,
+  "color": "#139A9A",
+  "icon": "icon.png",
+  "signature": {
+    "authorKey": "82b87b938e0a95b142467c815a8823cb54310a13a828c3c4c77b1eda43294ae6",
+    "value": "fc3c7035c61d6937fd4d2b59da553c4ff0f227166bedef2f19e008dee1f599ffa2788e89c6a4227df1c0b4467ca21b1d4cd793d02d896f06f20d7e9d46350f05"
   }
 }

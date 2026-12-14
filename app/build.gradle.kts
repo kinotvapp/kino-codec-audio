@@ -23,6 +23,33 @@ android {
     }
     kotlinOptions { jvmTarget = "17" }
 
+    // Release keystore lives outside the repo; override with -P or env vars.
+    fun conf(name: String, def: String) =
+        (findProperty(name) as String?) ?: System.getenv(name) ?: def
+    val home = System.getProperty("user.home")
+    val ksFile = file(conf("KINO_PLUGINS_KEYSTORE", "$home/.config/kino/kino-plugins-release.jks"))
+    val passFile = file(conf("KINO_PLUGINS_KEYSTORE_PASS_FILE", "$home/.config/kino/kino-plugins-keystore.pass"))
+    signingConfigs {
+        create("release") {
+            if (ksFile.exists() && passFile.exists()) {
+                val pass = passFile.readText().trim()
+                storeFile = ksFile
+                storePassword = pass
+                keyAlias = "kino-plugins"
+                keyPassword = pass
+            }
+        }
+    }
+    buildTypes {
+        release { signingConfig = signingConfigs.getByName("release") }
+    }
+    gradle.taskGraph.whenReady {
+        if (allTasks.any { it.name.contains("Release") } && !(ksFile.exists() && passFile.exists())) {
+            throw GradleException("Release signing files missing: keystore=$ksFile, password file=$passFile. " +
+                "Set KINO_PLUGINS_KEYSTORE / KINO_PLUGINS_KEYSTORE_PASS_FILE. Refusing to fall back to debug signing.")
+        }
+    }
+
     // Kino external codec contract (Apache-2.0), copied verbatim from Kino's codec-contract/.
     sourceSets["main"].aidl.srcDir("../contract/aidl")
     sourceSets["main"].java.srcDir("../contract/kotlin")

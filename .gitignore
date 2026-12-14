@@ -4,3 +4,4 @@ local.properties
 *.log
 REPORT.md
 /app/libs/*.aar
+dist/

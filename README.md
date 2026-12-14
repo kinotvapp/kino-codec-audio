@@ -34,18 +34,24 @@ Patent-encumbered formats (AAC, DTS:X, AC-4, MPEG-H) are deliberately **not** in
 2. `./gradlew assembleDebug` -> `app/build/outputs/apk/debug/app-debug.apk` (needs `sdk.dir` in `local.properties`).
    `./gradlew testDebugUnitTest` runs the init-data/format checks.
 
-Release signing is not set up here; only debug signing is configured.
+`./gradlew assembleRelease` signs with `~/.config/kino/kino-plugins-release.jks` (override with `KINO_PLUGINS_KEYSTORE` / `KINO_PLUGINS_KEYSTORE_PASS_FILE`) and fails if they are missing.
 
-## Install it in Kino
+## Install
 
-`kino-plugin.json` is the plugin manifest (type `codec`, apiVersion 39). It has **no `apk` block yet**: the `url` and `sha256`
-only exist once a release APK is published. After publishing, add:
+In Kino, install the plugin from this repository's URL (`https://github.com/kinotvapp/kino-codec-audio`). Kino downloads
+`kino-codec-audio-1.0.0.apk` from this repo's Releases and checks its sha256 and its signing certificate (both pinned in
+`kino-plugin.json`) before installing it. Needs Kino 0.9.97 or later (apiVersion 39).
 
-```json
-"apk": { "url": "https://.../kino-codec-audio-1.0.0.apk", "sha256": "<sha256 of that exact file>" }
+## Verify
+
+The release APK is signed with the Kino Plugins certificate, SHA-256:
+
+```
+ed4bc46a71e6ce12f5765c4c73ac4c114f95f26dd73ad777b51257013c4d782f
 ```
 
-(use the same shape as the other plugins that ship a companion APK) and publish the manifest.
+Check it with `apksigner verify --print-certs kino-codec-audio-1.0.0.apk`; the APK's own sha256 is in `kino-plugin.json` (`codec.apk.sha256`).
+The manifest is also signed with the author key (fingerprint 07DA-B67F-2ACF-B4D3).
 
 ## Licences
 
